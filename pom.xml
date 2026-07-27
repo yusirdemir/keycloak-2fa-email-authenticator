@@ -42,25 +42,11 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <keycloak.version>25.0.2</keycloak.version>
-        <sendgrid.version>4.10.3</sendgrid.version>
-        <aws-sdk.version>2.42.36</aws-sdk.version>
         <junit-jupiter.version>5.14.3</junit-jupiter.version>
         <mockito.version>5.23.0</mockito.version>
         <maven-surefire.plugin.version>3.5.5</maven-surefire.plugin.version>
         <maven-jar.plugin.version>3.5.0</maven-jar.plugin.version>
     </properties>
-
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>software.amazon.awssdk</groupId>
-                <artifactId>bom</artifactId>
-                <version>${aws-sdk.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <dependencies>
         <dependency>
@@ -103,18 +89,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- SendGrid Email Service Provider -->
-        <dependency>
-            <groupId>com.sendgrid</groupId>
-            <artifactId>sendgrid-java</artifactId>
-            <version>${sendgrid.version}</version>
-        </dependency>
-
-        <!-- AWS SES Email Service Provider -->
-        <dependency>
-            <groupId>software.amazon.awssdk</groupId>
-            <artifactId>ses</artifactId>
-        </dependency>
     </dependencies>
 
     <build>

@@ -1,6 +1,6 @@
 # Keycloak 2FA Email Authenticator
 
-A Keycloak Authentication Provider for two-factor authentication (2FA) via email OTP. Supports Keycloak SMTP, SendGrid, AWS SES, and Mailgun.
+A Keycloak Authentication Provider for two-factor authentication (2FA) via email OTP, delivered over Keycloak SMTP.
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.mesutpiskin/keycloak-2fa-email-authenticator.svg)](https://central.sonatype.com/artifact/io.github.mesutpiskin/keycloak-2fa-email-authenticator)
 [![Java Version](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
@@ -17,7 +17,7 @@ Full documentation — installation, configuration, template customization, and 
 - Email OTP login for Keycloak browser flows
 - Configurable code length, TTL, resend cooldown, and max attempts
 - Optional **masked email display** on the OTP form for better UX after the code is sent
-- Multiple email delivery backends: Keycloak SMTP, SendGrid, AWS SES, and Mailgun
+- Email delivery over the realm's Keycloak SMTP configuration
 
 ## Quick Start
 

@@ -18,9 +18,7 @@ import org.keycloak.models.UserModel;
 import org.keycloak.sessions.AuthenticationSessionModel;
 
 import com.mesutpiskin.keycloak.auth.email.model.EmailMessage;
-import com.mesutpiskin.keycloak.auth.email.model.EmailProviderType;
 import com.mesutpiskin.keycloak.auth.email.service.EmailSender;
-import com.mesutpiskin.keycloak.auth.email.service.EmailSenderFactory;
 import com.mesutpiskin.keycloak.auth.email.service.impl.KeycloakEmailSender;
 
 import org.keycloak.models.AuthenticatorConfigModel;
@@ -235,29 +233,10 @@ public class EmailAuthenticatorRequiredAction implements RequiredActionProvider,
 
     private void sendEmail(EmailMessage message, Map<String, String> configMap,
             KeycloakSession session, RealmModel realm, UserModel user) throws EmailException {
-        String providerTypeStr = configMap.getOrDefault(
-                EmailConstants.EMAIL_PROVIDER_TYPE,
-                EmailConstants.DEFAULT_EMAIL_PROVIDER);
-        EmailProviderType providerType = EmailProviderType.fromString(providerTypeStr);
-
-        try {
-            EmailSender emailSender = EmailSenderFactory.createEmailSender(
-                    providerType, configMap, session, realm, user);
-            emailSender.sendEmail(message);
-            logger.infof("Setup verification email sent via %s to %s",
-                    emailSender.getProviderName(), user.getEmail());
-        } catch (EmailException e) {
-            boolean fallbackEnabled = EmailSenderFactory.isFallbackEnabled(configMap);
-            if (fallbackEnabled && providerType != EmailProviderType.KEYCLOAK) {
-                logger.warnf(e, "Primary email provider (%s) failed for setup, falling back to Keycloak SMTP",
-                        providerType.getDisplayName());
-                EmailSender fallbackSender = new KeycloakEmailSender(session, realm, user);
-                fallbackSender.sendEmail(message);
-                logger.infof("Setup verification email sent via fallback Keycloak SMTP to %s", user.getEmail());
-            } else {
-                throw e;
-            }
-        }
+        EmailSender emailSender = new KeycloakEmailSender(session, realm, user);
+        emailSender.sendEmail(message);
+        logger.infof("Setup verification email sent via %s to %s",
+                emailSender.getProviderName(), user.getEmail());
     }
 
     private Map<String, String> findAuthenticatorConfig(RequiredActionContext context) {

@@ -4,11 +4,10 @@ import com.mesutpiskin.keycloak.auth.email.model.EmailMessage;
 import org.keycloak.email.EmailException;
 
 /**
- * Email sender abstraction interface for supporting multiple email providers.
+ * Email sender abstraction interface.
  * <p>
  * This interface follows the Strategy Pattern to allow different email provider
- * implementations (SMTP, SendGrid, AWS SES, Mailgun, etc.) to be used
- * interchangeably.
+ * implementations to be used interchangeably.
  * </p>
  * 
  * <p>
@@ -40,7 +39,7 @@ public interface EmailSender {
      * provider is being used for email delivery.
      * </p>
      *
-     * @return the provider name (e.g., "Keycloak SMTP", "SendGrid", "AWS SES")
+     * @return the provider name (e.g., "Keycloak SMTP")
      */
     String getProviderName();
 

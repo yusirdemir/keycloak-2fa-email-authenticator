@@ -567,55 +567,17 @@ public class EmailAuthenticatorForm extends AbstractUsernameFormAuthenticator
                 .templateData(templateData)
                 .build();
 
-        // Determine email provider from config
-        AuthenticatorConfigModel config = context.getAuthenticatorConfig();
-        Map<String, String> configMap = config != null && config.getConfig() != null
-                ? config.getConfig()
-                : Map.of();
-
-        String providerTypeStr = configMap.getOrDefault(
-                EmailConstants.EMAIL_PROVIDER_TYPE,
-                EmailConstants.DEFAULT_EMAIL_PROVIDER);
-        com.mesutpiskin.keycloak.auth.email.model.EmailProviderType providerType = com.mesutpiskin.keycloak.auth.email.model.EmailProviderType
-                .fromString(providerTypeStr);
-
         try {
-            // Create email sender based on configuration
-            com.mesutpiskin.keycloak.auth.email.service.EmailSender emailSender = com.mesutpiskin.keycloak.auth.email.service.EmailSenderFactory
-                    .createEmailSender(
-                            providerType,
-                            configMap,
-                            session,
-                            realm,
-                            user);
+            com.mesutpiskin.keycloak.auth.email.service.EmailSender emailSender = new com.mesutpiskin.keycloak.auth.email.service.impl.KeycloakEmailSender(
+                    session, realm, user);
 
-            // Send email
             emailSender.sendEmail(message);
             logger.infof("Email sent successfully via %s to %s",
                     emailSender.getProviderName(), user.getEmail());
 
         } catch (EmailException e) {
-            // Fallback to Keycloak SMTP if enabled
-            boolean fallbackEnabled = com.mesutpiskin.keycloak.auth.email.service.EmailSenderFactory
-                    .isFallbackEnabled(configMap);
-
-            if (fallbackEnabled
-                    && providerType != com.mesutpiskin.keycloak.auth.email.model.EmailProviderType.KEYCLOAK) {
-                logger.warnf(e, "Primary email provider (%s) failed, falling back to Keycloak SMTP",
-                        providerType.getDisplayName());
-                try {
-                    com.mesutpiskin.keycloak.auth.email.service.EmailSender fallbackSender = new com.mesutpiskin.keycloak.auth.email.service.impl.KeycloakEmailSender(
-                            session, realm, user);
-                    fallbackSender.sendEmail(message);
-                    logger.infof("Email sent successfully via fallback Keycloak SMTP to %s", user.getEmail());
-                } catch (EmailException fallbackEx) {
-                    logger.errorf(fallbackEx, "Fallback email provider also failed. realm=%s user=%s",
-                            realm.getId(), user.getUsername());
-                }
-            } else {
-                logger.errorf(e, "Failed to send access code email. realm=%s user=%s",
-                        realm.getId(), user.getUsername());
-            }
+            logger.errorf(e, "Failed to send access code email. realm=%s user=%s",
+                    realm.getId(), user.getUsername());
         }
     }
 }
