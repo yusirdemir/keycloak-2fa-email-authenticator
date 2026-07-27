@@ -14,7 +14,9 @@ A Keycloak Authentication Provider for two-factor authentication (2FA) via email
 >
 > Everything else is upstream. The authenticator, conditional authenticator, required action and credential provider keep their ids, and the code length, TTL, resend cooldown, max attempts, masked email, skip setup and simulation settings behave exactly as documented upstream.
 >
-> Build with `mvn package`. For hosted email providers, the newest Keycloak, or anything else, use upstream — it is actively maintained and this is not.
+> **Download:** [v26.4.3 — Keycloak 25.0.2, Java 17](https://github.com/yusirdemir/keycloak-2fa-email-authenticator/releases/latest) · or build your own with `mvn package`
+>
+> For hosted email providers, the newest Keycloak, or anything else, use upstream — it is actively maintained and this is not.
 
 ## Documentation
 
