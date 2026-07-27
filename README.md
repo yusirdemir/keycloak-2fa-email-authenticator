@@ -2,9 +2,19 @@
 
 A Keycloak Authentication Provider for two-factor authentication (2FA) via email OTP, delivered over Keycloak SMTP.
 
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.mesutpiskin/keycloak-2fa-email-authenticator.svg)](https://central.sonatype.com/artifact/io.github.mesutpiskin/keycloak-2fa-email-authenticator)
-[![Java Version](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
+[![Java Version](https://img.shields.io/badge/Java-17-orange.svg)](https://adoptium.net/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
+
+> ### About this fork
+>
+> A trimmed build of [mesutpiskin/keycloak-2fa-email-authenticator](https://github.com/mesutpiskin/keycloak-2fa-email-authenticator) v26.4.3, for an estate that runs several Keycloak versions on a Java 17 runtime. Two changes:
+>
+> - **Java 17, built against Keycloak 25.0.2.** The upstream releases are Java 21 bytecode built per Keycloak version, so the oldest servers here refuse them. The source uses no Java 21 language features, so targeting 17 costs nothing, and compiling against the oldest Keycloak in use lets one jar cover 25.0.2 through 26.6.4.
+> - **Keycloak SMTP only.** The SendGrid, AWS SES and Mailgun senders are gone, along with the SendGrid and AWS SDKs and the fifteen provider configuration fields. Codes go out over the realm's own SMTP settings.
+>
+> Everything else is upstream. The authenticator, conditional authenticator, required action and credential provider keep their ids, and the code length, TTL, resend cooldown, max attempts, masked email, skip setup and simulation settings behave exactly as documented upstream.
+>
+> Build with `mvn package`. For hosted email providers, the newest Keycloak, or anything else, use upstream — it is actively maintained and this is not.
 
 ## Documentation
 
